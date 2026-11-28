@@ -167,6 +167,7 @@
     let firstValue;
     let secondValue;
     let newOperator;
+    let mainOperator = "";
 
 
     buttons.forEach((button)=>{
@@ -179,17 +180,37 @@
             screenDisplay = userInput
         
             if( userInput === "="){
+
             }
             else if(!Number.isNaN(Number(userInput))){
                 number = userInput;
+
                 if (operator === undefined) {
                     firstInput.push(userInput);
                     displayOperator = "";
-                } else {
+                } 
+                else {
                     secondInput.push(userInput);
                 }
             }
+            else if (userInput === "+" || userInput === "-" || userInput === "x" || userInput === "/") {
+            if (mainOperator === "") {
+                // First operator entered: store it in mainOperator
+                mainOperator = userInput;
+            } else if (firstInput.length > 0 && secondInput.length > 0) {
+                // Second operator entered (chained calculation like 5 + 3 -):
+                // `mainOperator` still holds the FIRST operator ("+"),
+                // while `operator` / `userInput` holds the NEW operator ("-")
+                saveOperator(userInput);
+            } else {
+                // User changed their mind before typing secondInput (e.g., pressed + then -)
+                mainOperator = userInput;
+            }
+            operator = userInput;
+            displayOperator = userInput;
+}
             else if(Number.isNaN(Number(userInput)) && userInput === "rm"){
+
                 if(operator === undefined){
                     firstInput.pop()
                 }
@@ -198,21 +219,20 @@
                 }
             }
             else if(Number.isNaN(Number(userInput)) && userInput === "."){
+
                 if(operator === undefined){
+
                     if(firstInput.includes(".")){
                         firstInput.push("")
-                        console.log("contain")
                     }
                     else{
                         firstInput.push(".")
                     }
-                
                 }
                 else{
 
                     if(secondInput.includes(".")){
                         secondInput.push("")
-                        console.log("contain")
                     }
                     else{
                         secondInput.push(".")
@@ -224,21 +244,20 @@
             }
            
             else if(Number.isNaN(Number(userInput))){
-                
                 operator = userInput;
                 displayOperator = operator;
             }
 
             if(userInput === "+ / -"){
                 displayOperator = "";
+
                 if(Number(firstInput.join(""))>0){
                     firstInput = [Number(firstInput.join("")) * -1]
                 }
                 else if(Number(firstInput.join(""))<0){
                     firstInput = [Number(firstInput.join("")) * -1]
                 }
-                console.log(Number(firstInput.join("")))
-                    
+
                 message.textContent = firstInput.join("") + displayOperator + secondInput.join("");
             }
 
@@ -305,7 +324,7 @@
                     operator = undefined;
                     total = undefined;
                     displayOperator = "";
-                    message.textContent = 0
+                    message.textContent = "Infinity"
                 }
 
                 if(isNaN(total)){
@@ -315,13 +334,12 @@
                     operator = undefined;
                     total = undefined;
                     displayOperator = "";
-                    message.textContent = 0
+                    message.textContent = "NaN"
                 }
 
                 firstInput = [total]
                 secondInput = []
                 thirdInput = [total]
-                console.log(total)
                 operator = undefined;
                 displayOperator = "";
             }
@@ -344,46 +362,25 @@
                 operator = undefined;
                 total = undefined;
                 displayOperator = "";
-                message.textContent = 0
+                message.textContent = "infinity"
             }
 
-            
-            if(secondInput !== ""){
-                if(userInput === "+"){
-                    total = Number(firstInput.join("")) + Number(secondInput.join(""));
+            if(firstInput[0] && secondInput[0] && operator){
+                if(userInput === "+" || userInput === "-" || userInput === "x"){
+                    saveOperator()
+                    console.log("Active")
                 }
-                else if(userInput === "-"){
-                    total = Number(firstInput.join("")) - Number(secondInput.join(""));
-                }
-                else if(userInput === "x"){
-                    total = Number(firstInput.join("")) * Number(secondInput.join(""));
-                }
-                else if(userInput === "/"){
-                    total = Number(firstInput.join("")) / Number(secondInput.join(""));
-                }
-                console.log(total)
                 
             }
-
-            
-            if(firstInput.join("") === ""){
-                firstInput = [0]
-                firstInput.join("");
-
-                message.textContent = firstInput.join("") + displayOperator + secondInput.join("");
-            }
-            
             message.textContent = firstInput.join("") + displayOperator + secondInput.join("");
-
-            console.log(total)
-            console.log(firstInput)
-            console.log(operator)
-            console.log(secondInput)
-            
 
         })
     })
 
+    function saveOperator(newOp) {
+        console.log("First stored operator (mainOperator):", mainOperator);
+        console.log("Second incoming operator:", newOp);
+    }
 
     
 </script>
