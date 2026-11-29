@@ -162,225 +162,151 @@
     let digit;
     let clickedButton;
     let number;
-    let operator;
-    let displayOperator;
+    let operator = undefined;
+    let displayOperator = "";
     let firstValue;
     let secondValue;
     let newOperator;
     let mainOperator = "";
 
 
-    buttons.forEach((button)=>{
-        
-        button.addEventListener("click",()=>{
+    function calculate(num1, op, num2) {
+        if (op === "+") return num1 + num2;
+        if (op === "-") return num1 - num2;
+        if (op === "x") return num1 * num2;
+        if (op === "/") return num1 / num2;
+        return num2;
+    }
 
-            let userInput = button.textContent
-            let screenDisplay;
-            
-            screenDisplay = userInput
-        
-            if( userInput === "="){
+    function resetCalculator(displayText = "0") {
+        firstInput = [];
+        secondInput = [];
+        operator = undefined;
+        mainOperator = "";
+        total = undefined;
+        displayOperator = "";
+        message.textContent = displayText;
+    }
 
-            }
-            else if(!Number.isNaN(Number(userInput))){
-                number = userInput;
+    function saveOperator(nextOp) {
+        const firstValue = Number(firstInput.join(""));
+        const secondValue = Number(secondInput.join(""));
 
+        total = calculate(firstValue, mainOperator, secondValue);
+
+        if (total === Infinity || total === -Infinity) {
+            resetCalculator("Infinity");
+            return;
+        }
+        if (Number.isNaN(total)) {
+            resetCalculator("NaN");
+            return;
+        }
+
+        firstInput = [total];
+        secondInput = [];
+        mainOperator = nextOp;
+        operator = nextOp;
+        displayOperator = nextOp;
+    }
+
+    buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const userInput = button.textContent;
+
+            if (!Number.isNaN(Number(userInput))) {
                 if (operator === undefined) {
                     firstInput.push(userInput);
                     displayOperator = "";
-                } 
-                else {
+                } else {
                     secondInput.push(userInput);
                 }
             }
+            else if (userInput === "rm") {
+                if (operator === undefined) {
+                    firstInput.pop();
+                } else if (secondInput.length > 0) {
+                    secondInput.pop();
+                } else {
+                    // Remove operator if secondInput is empty
+                    operator = undefined;
+                    mainOperator = "";
+                    displayOperator = "";
+                }
+            }
+            else if (userInput === ".") {
+                if (operator === undefined) {
+                    if (!firstInput.includes(".")) firstInput.push(".");
+                } else {
+                    if (!secondInput.includes(".")) secondInput.push(".");
+                }
+            }
+            else if (userInput === "%") {
+                if (firstInput.length > 0 && secondInput.length === 0) {
+                    total = Number(firstInput.join("")) / 100;
+                    firstInput = [total];
+                    operator = undefined;
+                    mainOperator = "";
+                    displayOperator = "";
+                }
+            }
+            else if (userInput === "+ / -") {
+                if (operator === undefined && firstInput.length > 0) {
+                    firstInput = [Number(firstInput.join("")) * -1];
+                } else if (secondInput.length > 0) {
+                    secondInput = [Number(secondInput.join("")) * -1];
+                }
+            }
             else if (userInput === "+" || userInput === "-" || userInput === "x" || userInput === "/") {
-            if (mainOperator === "") {
-                // First operator entered: store it in mainOperator
-                mainOperator = userInput;
-            } else if (firstInput.length > 0 && secondInput.length > 0) {
-                // Second operator entered (chained calculation like 5 + 3 -):
-                // `mainOperator` still holds the FIRST operator ("+"),
-                // while `operator` / `userInput` holds the NEW operator ("-")
-                saveOperator(userInput);
-            } else {
-                // User changed their mind before typing secondInput (e.g., pressed + then -)
-                mainOperator = userInput;
-            }
-            operator = userInput;
-            displayOperator = userInput;
-}
-            else if(Number.isNaN(Number(userInput)) && userInput === "rm"){
-
-                if(operator === undefined){
-                    firstInput.pop()
+                if (firstInput.length === 0) {
+                    firstInput = [0];
                 }
-                else{
-                    secondInput.pop()
+
+                if (mainOperator === "") {
+                    mainOperator = userInput;
+                    operator = userInput;
+                    displayOperator = userInput;
+                } else if (secondInput.length > 0) {
+                    saveOperator(userInput);
+                } else {
+                    mainOperator = userInput;
+                    operator = userInput;
+                    displayOperator = userInput;
                 }
             }
-            else if(Number.isNaN(Number(userInput)) && userInput === "."){
+            else if (userInput === "=") {
+                if (mainOperator !== "" && secondInput.length > 0) {
+                    const firstValue = Number(firstInput.join(""));
+                    const secondValue = Number(secondInput.join(""));
+                    total = calculate(firstValue, mainOperator, secondValue);
 
-                if(operator === undefined){
-
-                    if(firstInput.includes(".")){
-                        firstInput.push("")
+                    if (total === Infinity || total === -Infinity) {
+                        resetCalculator("Infinity");
+                        return;
                     }
-                    else{
-                        firstInput.push(".")
+                    if (Number.isNaN(total)) {
+                        resetCalculator("NaN");
+                        return;
                     }
-                }
-                else{
 
-                    if(secondInput.includes(".")){
-                        secondInput.push("")
-                    }
-                    else{
-                        secondInput.push(".")
-                    }
-                }
-            }
-            else if(Number.isNaN(Number(userInput)) && userInput === "%"){
-                displayOperator = "%";
-            }
-           
-            else if(Number.isNaN(Number(userInput))){
-                operator = userInput;
-                displayOperator = operator;
-            }
-
-            if(userInput === "+ / -"){
-                displayOperator = "";
-
-                if(Number(firstInput.join(""))>0){
-                    firstInput = [Number(firstInput.join("")) * -1]
-                }
-                else if(Number(firstInput.join(""))<0){
-                    firstInput = [Number(firstInput.join("")) * -1]
-                }
-
-                message.textContent = firstInput.join("") + displayOperator + secondInput.join("");
-            }
-
-            if(userInput === "="){
-                
-                if(firstValue === undefined){
-                    firstValue =  Number(0);
-                    secondValue = Number(secondInput.join(""));
-                    total = firstValue + secondValue
-                    thirdInput = [total];
-                    message.textContent = total;
-                }
-                if(displayOperator === "+"){ 
-                    firstValue =  Number(firstInput.join(""));
-                    secondValue = Number(secondInput.join(""));
-                    total = firstValue + secondValue
-                    thirdInput = [total];
-                    message.textContent = total;
-                }
-                else if(displayOperator === "-"){
-                    firstValue =  Number(firstInput.join(""));
-                    secondValue = Number(secondInput.join(""));
-                    total = firstValue - secondValue
-                    thirdInput = [total];
-                    message.textContent = total;
-                }
-                else if(displayOperator === "x"){
-                    firstValue =  Number(firstInput.join(""));
-                    secondValue = Number(secondInput.join(""));
-                    total = firstValue * secondValue
-                    thirdInput = [total];
-                    message.textContent = total;
-                }
-                else if(displayOperator === "/"){
-                    firstValue =  Number(firstInput.join(""));
-                    secondValue = Number(secondInput.join(""));
-                    total = firstValue / secondValue
-                    thirdInput = [total];
-                    message.textContent = total;
-                }
-                else if(displayOperator === "%"){
-                    total = Number(firstInput.join(""))/100;
-                    message.textContent = total
-                    thirdInput = [total];
-                    console.log("Hello")
-                }
-                else if(displayOperator === "+ / -"){
-                    if(operator === undefined){
-                        total = Number(firstInput.join(""));
-                        if(total>=0){
-                            total = -(total);
-                            message.textContent = total;
-                        }
-                        else{
-                            total = +(total);
-                            message.textContent = total;
-                        }
-                    }
-                }
-                if(total === -Infinity){
-                    firstInput = []
-                    secondInput = []
-                    thirdInput = []
+                    firstInput = [total];
+                    secondInput = [];
                     operator = undefined;
-                    total = undefined;
+                    mainOperator = "";
                     displayOperator = "";
-                    message.textContent = "Infinity"
                 }
-
-                if(isNaN(total)){
-                    firstInput = []
-                    secondInput = []
-                    thirdInput = []
-                    operator = undefined;
-                    total = undefined;
-                    displayOperator = "";
-                    message.textContent = "NaN"
-                }
-
-                firstInput = [total]
-                secondInput = []
-                thirdInput = [total]
-                operator = undefined;
-                displayOperator = "";
+            }
+            else if (userInput === "AC") {
+                resetCalculator("0");
+                return;
             }
 
-            if(userInput === "AC"){
-                firstInput = []
-                secondInput = []
-                thirdInput = []
-                operator = undefined;
-                total = undefined;
-                displayOperator = "";
-                message.textContent = 0
-            }
+            const screenText = firstInput.join("") + displayOperator + secondInput.join("");
+            message.textContent = screenText === "" ? "0" : screenText;
+        });
+    });
 
-            
-            if(total === Infinity){
-                firstInput = []
-                secondInput = []
-                thirdInput = []
-                operator = undefined;
-                total = undefined;
-                displayOperator = "";
-                message.textContent = "infinity"
-            }
 
-            if(firstInput[0] && secondInput[0] && operator){
-                if(userInput === "+" || userInput === "-" || userInput === "x"){
-                    saveOperator()
-                    console.log("Active")
-                }
-                
-            }
-            message.textContent = firstInput.join("") + displayOperator + secondInput.join("");
-
-        })
-    })
-
-    function saveOperator(newOp) {
-        console.log("First stored operator (mainOperator):", mainOperator);
-        console.log("Second incoming operator:", newOp);
-    }
 
     
 </script>
