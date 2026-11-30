@@ -19,6 +19,7 @@
             </div>
         </head>
         <section></section>
+        <div class="addExpenses"></div>
         <section id="bottom-section">
             <button id="filterButton">Filter</button>
             <input type="search" id="searchInput">
@@ -64,7 +65,51 @@
         padding: 10px;
         cursor: pointer;
     }
+    .expense-section{
+        background-color: rgb(168, 173, 173);
+        padding: 30px;
+        margin: auto;
+        min-height: 35vh;
+        width: 60%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+    }
 
 </style>
+<script>
+    const addbutton = document.querySelector("#addButton");
+    const searchInput = document.querySelector("#searchInput");
+    const addExpenses = document.querySelector(".addExpenses");
+
+    addbutton.addEventListener("click", ()=>{
+        console.log(searchInput.value)
+        callNewExpenses()
+    })
+
+    function callNewExpenses (){
+        addExpenses.innerHTML = `
+            <div class="expense-section">
+                <input type="number" id="addExpenseInput" placeholder="Amount">
+                <input type="text" id="expenseNote" placeholder="Notes">
+                <button id="expenseButton">Add</button>
+            </div>
+            
+        `; 
+
+        const addExpenseInput = document.querySelector("#addExpenseInput");
+        const expenseButton = document.querySelector("#expenseButton");
+        const expenseNote = document.querySelector("#expenseNote");
+
+        expenseButton.addEventListener("click", ()=>{
+            addExpenses.innerHTML = ``;
+            console.log(addExpenseInput.value)
+            console.log(expenseNote.value)
+
+        })
+         
+    }
+</script>
 
 </html>
