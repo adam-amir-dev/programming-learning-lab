@@ -20,10 +20,51 @@
         </head>
         <section></section>
         <section id="bottom-section">
-            <button>Filter</button>
-            <input type="search">
-            <button>+</button>
+            <button id="filterButton">Filter</button>
+            <input type="search" id="searchInput">
+            <button id="addButton">+</button>
         </section>
     </main>
 </body>
+<style>
+    body{
+        margin: 0;
+        background-color: rgb(235, 235, 235);
+    }
+    main{
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .head-top{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    #bottom-section{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 30px;
+    }
+    #searchInput{
+        width: 400px;
+        height: 30px;
+    }
+    #addButton{
+        height: 40px;
+        width: 50px;
+        font-size: 1.2em;
+        cursor: pointer;
+    }
+    #filterButton{
+        height: 40px;
+        font-size: 1.1em;
+        padding: 10px;
+        cursor: pointer;
+    }
+
+</style>
+
 </html>
