@@ -18,7 +18,7 @@
                 <div class="bottom-right"></div>
             </div>
         </head>
-        <section></section>
+        <section id="displayExpense"></section>
         <div class="addExpenses"></div>
         <section id="bottom-section">
             <button id="filterButton">Filter</button>
@@ -76,39 +76,81 @@
         justify-content: space-between;
         align-items: center;
     }
+    #displayNewExpenses{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        cursor: pointer;
+    }
 
 </style>
 <script>
     const addbutton = document.querySelector("#addButton");
     const searchInput = document.querySelector("#searchInput");
     const addExpenses = document.querySelector(".addExpenses");
+    const displayExpense = document.querySelector("#displayExpense");
+    const displayNewExpenses = document.querySelector("#displayNewExpenses");
 
     addbutton.addEventListener("click", ()=>{
-        console.log(searchInput.value)
-        callNewExpenses()
-    })
+        callNewExpenses();
+        removeExpense();
+        addExpense();
+    });
+
 
     function callNewExpenses (){
         addExpenses.innerHTML = `
             <div class="expense-section">
-                <input type="number" id="addExpenseInput" placeholder="Amount">
+                <input type="number" id="expenseAmount" placeholder="Amount">
                 <input type="text" id="expenseNote" placeholder="Notes">
                 <button id="expenseButton">Add</button>
             </div>
-            
         `; 
 
-        const addExpenseInput = document.querySelector("#addExpenseInput");
-        const expenseButton = document.querySelector("#expenseButton");
-        const expenseNote = document.querySelector("#expenseNote");
+        // const addExpenseAmount = document.querySelector("#addExpenseAmount");
+        // const expenseButton = document.querySelector("#expenseButton");
+        // const expenseNote = document.querySelector("#expenseNote");
 
-        expenseButton.addEventListener("click", ()=>{
-            addExpenses.innerHTML = ``;
-            console.log(addExpenseInput.value)
+        // expenseButton.addEventListener("click", ()=>{
+            
+        //     addExpenses.innerHTML = ``;
+            
+        //     const recievedAmount = addExpenseAmount.value;
+        //     const recievedNote = expenseNote.value;
+
+        //     console.log(recievedAmount)
+        //     console.log(recievedNote)
+
+        //     const display = displayExpense.insertAdjacentHTML("beforeend",
+        //     `
+        //         <div id="displayNewExpenses">
+        //             <p>.</p>
+        //             <p>${recievedNote}</p>
+        //             <p>${recievedAmount}</p>
+        //             <button id="removeExpenseButton">Remove</button>
+        //         </div>   
+        //     `);
+
+        //     console.log(display)
+
+        // })
+    }
+
+    function addExpense() {
+        const addButton = document.getElementById("expenseButton");
+        const expenseAmount = document.getElementById("expenseAmount");
+        const expenseNote = document.getElementById("expenseNote");
+
+        addButton.addEventListener("click",()=>{
+            console.log("clicked")
+            console.log(expenseAmount.value)
             console.log(expenseNote.value)
-
+            addExpenses.innerHTML = ``
         })
-         
+    }
+
+    function removeExpense(){
     }
 </script>
 
