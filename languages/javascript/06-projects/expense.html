@@ -90,14 +90,6 @@
     const searchInput = document.querySelector("#searchInput");
     const addExpenses = document.querySelector(".addExpenses");
     const displayExpense = document.querySelector("#displayExpense");
-    const displayNewExpenses = document.querySelector("#displayNewExpenses");
-
-    addbutton.addEventListener("click", ()=>{
-        callNewExpenses();
-        removeExpense();
-        addExpense();
-    });
-
 
     function callNewExpenses (){
         addExpenses.innerHTML = `
@@ -106,52 +98,33 @@
                 <input type="text" id="expenseNote" placeholder="Notes">
                 <button id="expenseButton">Add</button>
             </div>
-        `; 
-
-        // const addExpenseAmount = document.querySelector("#addExpenseAmount");
-        // const expenseButton = document.querySelector("#expenseButton");
-        // const expenseNote = document.querySelector("#expenseNote");
-
-        // expenseButton.addEventListener("click", ()=>{
-            
-        //     addExpenses.innerHTML = ``;
-            
-        //     const recievedAmount = addExpenseAmount.value;
-        //     const recievedNote = expenseNote.value;
-
-        //     console.log(recievedAmount)
-        //     console.log(recievedNote)
-
-        //     const display = displayExpense.insertAdjacentHTML("beforeend",
-        //     `
-        //         <div id="displayNewExpenses">
-        //             <p>.</p>
-        //             <p>${recievedNote}</p>
-        //             <p>${recievedAmount}</p>
-        //             <button id="removeExpenseButton">Remove</button>
-        //         </div>   
-        //     `);
-
-        //     console.log(display)
-
-        // })
+        `;
     }
 
-    function addExpense() {
-        const addButton = document.getElementById("expenseButton");
+    addbutton.addEventListener("click", ()=>{
+        callNewExpenses();
+
         const expenseAmount = document.getElementById("expenseAmount");
         const expenseNote = document.getElementById("expenseNote");
+        const expenseButton = document.getElementById("expenseButton");
 
-        addButton.addEventListener("click",()=>{
-            console.log("clicked")
-            console.log(expenseAmount.value)
-            console.log(expenseNote.value)
-            addExpenses.innerHTML = ``
+        expenseButton.addEventListener("click", ()=>{
+
+            if(expenseAmount.value === "" || expenseNote.value === ""){
+                prompt("input empty")
+            }
+            else{
+               addExpenses.innerHTML = `` 
+            }
         })
-    }
 
-    function removeExpense(){
-    }
+    });
+
+    
+
+
+    
+
 </script>
 
 </html>
