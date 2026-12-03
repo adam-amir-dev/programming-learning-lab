@@ -4,10 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>expense tracker</title>
+
+    <style>
+        body{
+            margin: 0;
+            background-color: rgb(235, 235, 235);
+        }
+        main{
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .head-top{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #bottom-section{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px;
+        }
+        #searchInput{
+            width: 400px;
+            height: 30px;
+        }
+        #addButton{
+            height: 40px;
+            width: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+        }
+        #filterButton{
+            height: 40px;
+            font-size: 1.1em;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .expense-section{
+            background-color: rgb(168, 173, 173);
+            padding: 30px;
+            margin: auto;
+            min-height: 35vh;
+            width: 60%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #displayNewExpenses{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            cursor: pointer;
+        }
+    </style>
+
 </head>
 <body>
     <main>
-        <head>
+        <header>
             <div class="head-top">
                 <div class="top-left">NGN</div>
                 <div class="top-right">DATE:</div>
@@ -17,7 +76,7 @@
                 <div class="bottom-left"></div>
                 <div class="bottom-right"></div>
             </div>
-        </head>
+        </header>
         <section id="displayExpense"></section>
         <div class="addExpenses"></div>
         <section id="bottom-section">
@@ -26,120 +85,47 @@
             <button id="addButton">+</button>
         </section>
     </main>
-</body>
-<style>
-    body{
-        margin: 0;
-        background-color: rgb(235, 235, 235);
-    }
-    main{
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-    }
-    .head-top{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-    #bottom-section{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 30px;
-    }
-    #searchInput{
-        width: 400px;
-        height: 30px;
-    }
-    #addButton{
-        height: 40px;
-        width: 50px;
-        font-size: 1.2em;
-        cursor: pointer;
-    }
-    #filterButton{
-        height: 40px;
-        font-size: 1.1em;
-        padding: 10px;
-        cursor: pointer;
-    }
-    .expense-section{
-        background-color: rgb(168, 173, 173);
-        padding: 30px;
-        margin: auto;
-        min-height: 35vh;
-        width: 60%;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        align-items: center;
-    }
-    #displayNewExpenses{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 20px;
-        cursor: pointer;
-    }
-
-</style>
-<script>
-    const addbutton = document.querySelector("#addButton");
-    const searchInput = document.querySelector("#searchInput");
-    const addExpenses = document.querySelector(".addExpenses");
-    const displayExpense = document.querySelector("#displayExpense");
-
-    function callNewExpenses (){
-        addExpenses.innerHTML = `
-            <div class="expense-section">
-                <input type="number" id="expenseAmount" placeholder="Amount" value="20000">
-                <input type="text" id="expenseNote" placeholder="Notes" value="AMir">
-                <button id="expenseButton">Add</button>
-            </div>
-        `;
-        caller();
-    }
-
-    function caller(){
-            const expenseAmount = document.getElementById("expenseAmount");
-            const expenseNote = document.getElementById("expenseNote");
-            const expenseButton = document.getElementById("expenseButton");
-            const id = Date.now();
-
-            expenseButton.addEventListener("click", ()=>{
-
-                if(expenseAmount.value === "" || expenseNote.value === ""){
-                    prompt("input empty")
-                }
-                else{
-                addExpenses.innerHTML = ``;
-                displayExpense.insertAdjacentHTML("beforeend", 
-                    `
-                        <div class="display" id="${id}" style="display:flex; align-items:center; justify-content:space-evenly; background-color:gray;">
-                            <p>${expenseAmount.value}</p> 
-                            <p>${expenseNote.value}</p>
-                            <button id="editButton">Edit</button> 
-                            <button id="removeButton">Remove</button>    
-                        </div> 
-                    `)
-                }
-
-
-            });
-
+    <script>
+        const addbutton = document.querySelector("#addButton");
+        const searchInput = document.querySelector("#searchInput");
+        const addExpenses = document.querySelector(".addExpenses");
+        const displayExpense = document.querySelector("#displayExpense");
+        function callNewExpenses (){
+            addExpenses.innerHTML = `
+                <div class="expense-section">
+                    <input type="number" id="expenseAmount" placeholder="Amount" value="20000">
+                    <input type="text" id="expenseNote" placeholder="Notes" value="AMir">
+                    <button id="expenseButton">Add</button>
+                </div>
+            `;
+            caller();
         }
-
-    addbutton.addEventListener("click", ()=>{
-        callNewExpenses();
-    });
-
-    
-
-
-    
-
-</script>
-
+        function caller(){
+                const expenseAmount = document.getElementById("expenseAmount");
+                const expenseNote = document.getElementById("expenseNote");
+                const expenseButton = document.getElementById("expenseButton");
+                const id = Date.now();
+                expenseButton.addEventListener("click", ()=>{
+                    if(expenseAmount.value === "" || expenseNote.value === ""){
+                        alert("Please enter both an amount and a note")
+                    }
+                    else{
+                    addExpenses.innerHTML = ``;
+                    displayExpense.insertAdjacentHTML("beforeend", 
+                        `
+                            <div class="display" id="${id}" style="display:flex; align-items:center; justify-content:space-evenly; background-color:gray;">
+                                <p>${expenseAmount.value}</p> 
+                                <p>${expenseNote.value}</p>
+                                <button class="edit-btn">Edit</button> 
+                                <button class="remove-btn">Remove</button>    
+                            </div> 
+                        `)
+                    }
+                });
+            }
+        addbutton.addEventListener("click", ()=>{
+            callNewExpenses();
+        });
+    </script>
+</body>
 </html>
