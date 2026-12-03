@@ -94,30 +94,45 @@
     function callNewExpenses (){
         addExpenses.innerHTML = `
             <div class="expense-section">
-                <input type="number" id="expenseAmount" placeholder="Amount">
-                <input type="text" id="expenseNote" placeholder="Notes">
+                <input type="number" id="expenseAmount" placeholder="Amount" value="20000">
+                <input type="text" id="expenseNote" placeholder="Notes" value="AMir">
                 <button id="expenseButton">Add</button>
             </div>
         `;
+        caller();
     }
+
+    function caller(){
+            const expenseAmount = document.getElementById("expenseAmount");
+            const expenseNote = document.getElementById("expenseNote");
+            const expenseButton = document.getElementById("expenseButton");
+            const id = Date.now();
+
+            expenseButton.addEventListener("click", ()=>{
+
+                if(expenseAmount.value === "" || expenseNote.value === ""){
+                    prompt("input empty")
+                }
+                else{
+                addExpenses.innerHTML = ``;
+                displayExpense.insertAdjacentHTML("beforeend", 
+                    `
+                        <div class="display" id="${id}" style="display:flex; align-items:center; justify-content:space-evenly; background-color:gray;">
+                            <p>${expenseAmount.value}</p> 
+                            <p>${expenseNote.value}</p>
+                            <button id="editButton">Edit</button> 
+                            <button id="removeButton">Remove</button>    
+                        </div> 
+                    `)
+                }
+
+
+            });
+
+        }
 
     addbutton.addEventListener("click", ()=>{
         callNewExpenses();
-
-        const expenseAmount = document.getElementById("expenseAmount");
-        const expenseNote = document.getElementById("expenseNote");
-        const expenseButton = document.getElementById("expenseButton");
-
-        expenseButton.addEventListener("click", ()=>{
-
-            if(expenseAmount.value === "" || expenseNote.value === ""){
-                prompt("input empty")
-            }
-            else{
-               addExpenses.innerHTML = `` 
-            }
-        })
-
     });
 
     
