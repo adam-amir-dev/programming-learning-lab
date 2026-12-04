@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>expense tracker</title>
-
+    <title>Expense Tracker</title>
     <style>
         body{
             margin: 0;
             background-color: rgb(235, 235, 235);
+            font-family: sans-serif;
         }
         main{
             min-height: 100vh;
@@ -16,10 +16,36 @@
             flex-direction: column;
             justify-content: space-between;
         }
+        header {
+            padding: 20px;
+            background-color: #fff;
+            border-bottom: 1px solid #ccc;
+        }
         .head-top{
             display: flex;
             justify-content: space-between;
             align-items: center;
+        }
+        .head-middle {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        #displayExpense {
+            flex-grow: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .display {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #fff;
+            padding: 10px 20px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
         #bottom-section{
             display: flex;
@@ -43,16 +69,16 @@
             padding: 10px;
             cursor: pointer;
         }
-        .expense-section{
+        .expense-section {
             background-color: rgb(168, 173, 173);
             padding: 30px;
-            margin: auto;
-            min-height: 35vh;
+            margin: 20px auto;
             width: 60%;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            gap: 15px;
             align-items: center;
+            border-radius: 8px;
         }
         #displayNewExpenses{
             display: flex;
