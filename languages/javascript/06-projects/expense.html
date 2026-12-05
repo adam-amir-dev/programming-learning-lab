@@ -163,9 +163,11 @@
 
         displayExpense.addEventListener("click", (e) => {
             if(e.target.classList.contains("remove-btn")){
-
+                const expenseCard = e.target.closest(".display");
+                if(expenseCard){
+                    expenseCard.remove();
+                }
             }
-            console.log(e.target.classList.contains("remove-btn"))
         })
 
         
