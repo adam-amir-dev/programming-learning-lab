@@ -47,28 +47,6 @@
             border-radius: 6px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
-        #bottom-section{
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 30px;
-        }
-        #searchInput{
-            width: 400px;
-            height: 30px;
-        }
-        #addButton{
-            height: 40px;
-            width: 50px;
-            font-size: 1.2em;
-            cursor: pointer;
-        }
-        #filterButton{
-            height: 40px;
-            font-size: 1.1em;
-            padding: 10px;
-            cursor: pointer;
-        }
         .expense-section {
             background-color: rgb(168, 173, 173);
             padding: 30px;
@@ -79,6 +57,32 @@
             gap: 15px;
             align-items: center;
             border-radius: 8px;
+        }
+        #bottom-section{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background-color: #fff;
+            border-top: 1px solid #ccc;
+        }
+        #searchInput{
+            width: 400px;
+            max-width: 50%;
+            height: 35px;
+            padding: 0 10px;
+        }
+        #addButton{
+            height: 40px;
+            width: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+        }
+        #filterButton{
+            height: 40px;
+            font-size: 1em;
+            padding: 0 15px;
+            cursor: pointer;
         }
         #displayNewExpenses{
             display: flex;
@@ -95,27 +99,31 @@
         <header>
             <div class="head-top">
                 <div class="top-left">NGN</div>
-                <div class="top-right">DATE:</div>
+                <div class="top-right" id="currentDate">DATE:</div>
             </div>
-            <div class="head-middle">300000</div>
-            <div class="head-bottom">
-                <div class="bottom-left"></div>
-                <div class="bottom-right"></div>
-            </div>
+            <div class="head-middle" id="balanceDisplay">300,000</div>
         </header>
+
         <section id="displayExpense"></section>
         <div class="addExpenses"></div>
+
         <section id="bottom-section">
             <button id="filterButton">Filter</button>
             <input type="search" id="searchInput">
             <button id="addButton">+</button>
         </section>
     </main>
+
     <script>
         const addbutton = document.querySelector("#addButton");
         const searchInput = document.querySelector("#searchInput");
         const addExpenses = document.querySelector(".addExpenses");
         const displayExpense = document.querySelector("#displayExpense");
+        const balanceDisplay = document.querySelector("#balanceDisplay");
+        const currentDate = document.querySelector("#currentDate");
+
+        currentDate.textContent = `DATE: ${new Date().toLocaleDateString()}`;
+
         function callNewExpenses (){
             addExpenses.innerHTML = `
                 <div class="expense-section">
@@ -152,6 +160,15 @@
         addbutton.addEventListener("click", ()=>{
             callNewExpenses();
         });
+
+        displayExpense.addEventListener("click", (e) => {
+            if(e.target.classList.contains("remove-btn")){
+
+            }
+            console.log(e.target.classList.contains("remove-btn"))
+        })
+
+        
     </script>
 </body>
 </html>
