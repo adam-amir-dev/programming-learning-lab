@@ -147,7 +147,7 @@
                     addExpenses.innerHTML = ``;
                     displayExpense.insertAdjacentHTML("beforeend", 
                         `
-                            <div class="display" id="${id}" style="display:flex; align-items:center; justify-content:space-evenly; background-color:gray;">
+                            <div class="display" id="${id}" style="display:flex; align-items:center; justify-content:space-evenly; background-color:white;">
                                 <p>${expenseAmount.value}</p> 
                                 <p>${expenseNote.value}</p>
                                 <button class="edit-btn">Edit</button> 
@@ -167,6 +167,28 @@
                 if(expenseCard){
                     expenseCard.remove();
                 }
+            }
+            else if(e.target.classList.contains("edit-btn")){
+                addExpenses.innerHTML = `
+                    <div class="expense-section">
+                        <input type="number" id="expenseAmount" placeholder="Amount" value="20000">
+                        <input type="text" id="expenseNote" placeholder="Notes" value="AMir">
+                        <div style="display="flex";">
+                            <button id="updateExpenseButton">Update</button>
+                            <button id="cancelExpenseButton">Cancel</button>
+                        </div>
+                    </div>
+                `  
+                const cancelExpenseButton = document.querySelector("#cancelExpenseButton");
+                const updateExpenseButton = document.querySelector("#updateExpenseButton");
+                
+                cancelExpenseButton.addEventListener("click", () => {
+                    addExpenses.innerHTML = ``;
+                })
+
+                updateExpenseButton.addEventListener("click", () => {
+                });
+
             }
         })
 
