@@ -21,6 +21,10 @@
             background-color: #fff;
             border-bottom: 1px solid #ccc;
         }
+        input{
+            height: 30px;
+            width: 60%;
+        }
         .head-top{
             display: flex;
             justify-content: space-between;
@@ -155,6 +159,50 @@
                             </div> 
                         `)
                     }
+                    displayExpense.addEventListener("click", (e) => {
+                        if(e.target.classList.contains("edit-btn")){
+                            addExpenses.innerHTML = `
+                                <div class="expense-section">
+                                    <input type="number" id="updateExpenseAmount" placeholder="Amount" value="${expenseAmount.value}">
+                                    <input type="text" id="updateExpenseNote" placeholder="Notes" value="${expenseNote.value}">
+                                    <div style="display="flex";">
+                                        <button id="updateExpenseButton">Update</button>
+                                        <button id="cancelExpenseButton">Cancel</button>
+                                    </div>
+                                </div>
+                            `  
+                            const cancelExpenseButton = document.querySelector("#cancelExpenseButton");
+                            const updateExpenseButton = document.querySelector("#updateExpenseButton");
+                            const updateExpenseAmount = document.querySelector("#updateExpenseAmount");
+                            const updateExpenseNote = document.querySelector("#updateExpenseNote");
+                            
+                            cancelExpenseButton.addEventListener("click", () => {
+                                addExpenses.innerHTML = ``;
+                            })
+
+                            updateExpenseButton.addEventListener("click", () => {
+                                expenseAmount.value = updateExpenseAmount.value;
+                                expenseNote.value = updateExpenseNote.value;
+
+                                console.log(expenseAmount.value)
+                                console.log(expenseNote.value)
+                                addExpenses.innerHTML = ``;
+
+                                displayExpense.innerHTML = 
+                                `
+                                    <div class="display" id="${id}" style="display:flex; align-items:center; justify-content:space-evenly; background-color:white;">
+                                        <p>${expenseAmount.value}</p> 
+                                        <p>${expenseNote.value}</p>
+                                        <button class="edit-btn">Edit</button> 
+                                        <button class="remove-btn">Remove</button>    
+                                    </div> 
+                                `
+
+                            });
+
+                        }
+                        
+                    });
                 });
             }
         addbutton.addEventListener("click", ()=>{
@@ -167,28 +215,6 @@
                 if(expenseCard){
                     expenseCard.remove();
                 }
-            }
-            else if(e.target.classList.contains("edit-btn")){
-                addExpenses.innerHTML = `
-                    <div class="expense-section">
-                        <input type="number" id="expenseAmount" placeholder="Amount" value="20000">
-                        <input type="text" id="expenseNote" placeholder="Notes" value="AMir">
-                        <div style="display="flex";">
-                            <button id="updateExpenseButton">Update</button>
-                            <button id="cancelExpenseButton">Cancel</button>
-                        </div>
-                    </div>
-                `  
-                const cancelExpenseButton = document.querySelector("#cancelExpenseButton");
-                const updateExpenseButton = document.querySelector("#updateExpenseButton");
-                
-                cancelExpenseButton.addEventListener("click", () => {
-                    addExpenses.innerHTML = ``;
-                })
-
-                updateExpenseButton.addEventListener("click", () => {
-                });
-
             }
         })
 
