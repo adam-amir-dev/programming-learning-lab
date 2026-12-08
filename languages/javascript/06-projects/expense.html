@@ -151,11 +151,13 @@
                     addExpenses.innerHTML = ``;
                     displayExpense.insertAdjacentHTML("beforeend", 
                         `
-                            <div class="display" id="${id}" style="display:flex; align-items:center; justify-content:space-evenly; background-color:white;">
-                                <p>${expenseAmount.value}</p> 
+                            <div class="display" id="${id}" style="display:flex; align-items:center; justify-content:space-between; background-color:white;">
+                                <p><strong>NGN  ${expenseAmount.value}</strong></p> 
                                 <p>${expenseNote.value}</p>
-                                <button class="edit-btn">Edit</button> 
-                                <button class="remove-btn">Remove</button>    
+                                <div>
+                                    <button class="edit-btn">Edit</button> 
+                                    <button class="remove-btn">Remove</button>  
+                                </div>  
                             </div> 
                         `)
                     }
@@ -188,16 +190,18 @@
                                 console.log(expenseNote.value)
                                 addExpenses.innerHTML = ``;
 
-                                displayExpense.innerHTML = 
-                                `
-                                    <div class="display" id="${id}" style="display:flex; align-items:center; justify-content:space-evenly; background-color:white;">
-                                        <p>${expenseAmount.value}</p> 
-                                        <p>${expenseNote.value}</p>
-                                        <button class="edit-btn">Edit</button> 
-                                        <button class="remove-btn">Remove</button>    
-                                    </div> 
-                                `
-
+                                console.log(displayExpense);
+                                // displayExpense.innerHTML = 
+                                // `
+                                //     <div class="display" id="${id}" style="display:flex; align-items:center; justify-content:space-between; background-color:white;">
+                                //         <p><strong>NGN  ${expenseAmount.value}</strong></p> 
+                                //         <p>${expenseNote.value}</p>
+                                //         <div>
+                                //             <button class="edit-btn">Edit</button> 
+                                //             <button class="remove-btn">Remove</button>  
+                                //         </div>  
+                                //     </div> 
+                                // `
                             });
 
                         }
