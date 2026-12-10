@@ -1,15 +1,15 @@
 
 function Header () {
     return (
-        <div className="header">
-            <p>LOGO</p>
-            <div>
+        <header>
+            <h1>LOGO</h1>
+            <nav>
                 <a href="">Home</a>
                 <a href="">About</a>
                 <a href="">Service</a>
-            </div>
+            </nav>
             <button>Login</button>
-        </div>
+        </header>
     )
 }
 

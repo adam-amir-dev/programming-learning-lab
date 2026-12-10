@@ -1,13 +1,13 @@
-import DisplayWelcome from './components/exerciseOne.jsx';
 import Header from './components/Header.jsx';
-import body from './components/body.jsx';
+import Hero from './components/body.jsx';
+import Footer from './components/footer.jsx';
 
 function App() {
   return (
     <>
       <Header />
-      <body />
-    
+      <Hero />
+      <Footer />
     </>
   );
 }
