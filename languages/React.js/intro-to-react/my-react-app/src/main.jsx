@@ -9,9 +9,3 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
-const exercise = document.querySelector("#exercise")
-
-console.log("excersise")
-export function exe(){
-    <h1>Welcome to Nextbyte</h1>
-}

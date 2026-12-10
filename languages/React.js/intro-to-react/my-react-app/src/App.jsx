@@ -1,10 +1,9 @@
-import Header from './Header.jsx';
+import DisplayWelcome from './exerciseOne.jsx';
 
 function App() {
   return (
     <div>
-      <Header />
-      <h1>Welcome to NextByte</h1>
+      <DisplayWelcome />
     </div>
   );
 }
