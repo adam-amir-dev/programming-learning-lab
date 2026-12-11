@@ -17,4 +17,7 @@
 - Computer science fundamentals
 - Practical projects
 - Learning progress
+
+## React.js Exercise
+- All the exercise for the react are inside the component folder in my-react-app/src.
     
