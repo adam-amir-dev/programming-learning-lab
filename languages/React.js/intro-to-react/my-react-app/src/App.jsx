@@ -11,10 +11,17 @@ function App() {
       <Service
         name="Web Development"
         description="We build modern business website " 
+        price = {350}
       />
       <Service
         name="UI Design"
         description="We create beautiful user interface" 
+        price = {150}
+      />
+      <Service
+        name="UX Design"
+        description="We create a great user experience projects" 
+        price = {250}
       />
       <Footer />
     </>
