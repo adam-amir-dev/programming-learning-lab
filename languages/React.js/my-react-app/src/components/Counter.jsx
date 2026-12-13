@@ -16,8 +16,8 @@ function Counter (){
     return (
         <div>
             <h1>{count}</h1>
-            <button onClick={increase}>increase</button>
-            <button onClick={reset}>reset</button>
+            <button onClick={increase}>increase</button><span> </span>
+            <button onClick={reset}>reset</button><span> </span>
             <button onClick={decrease}>decrease</button>
         </div>
     )
