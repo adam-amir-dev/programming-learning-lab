@@ -6,6 +6,8 @@
 - cd my-react-app
 - npm install
 - npm run dev
+------------------------------------
+- npm install gsap @gsap/react // to install GSAP
 
 ## Mission
 - A structured journey to becoming a competent software engineer through practical learning,  consistent implementation and real-world projects.
