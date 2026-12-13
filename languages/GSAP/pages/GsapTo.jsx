@@ -7,3 +7,5 @@ const GsapTo = () => {
         </div>
     );
 }
+
+export default GsapTo;
