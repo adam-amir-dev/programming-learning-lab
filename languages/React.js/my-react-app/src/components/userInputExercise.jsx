@@ -1,36 +1,44 @@
 import { useState } from "react";
 
-function Form () {
+function Form() {
     const [formData, setFormData] = useState({
-        name : "",
-        email : ""
+        name: "",
+        email: ""
     });
 
     function handleChange(event) {
         setFormData({
-            ...formData,[event.target.name]: event.target.value
+            ...formData,
+            [event.target.name]: event.target.value
         });
     }
 
+    function handleSubmit(event) {
+        event.preventDefault();
+
+        console.log(formData);
+    }
+
     return (
-        <div>
-            <input 
+        <form onSubmit={handleSubmit}>
+            <input
                 type="text"
                 name="name"
                 value={formData.name}
-                oneChange={handleChange} 
+                onChange={handleChange}
                 placeholder="Your name"
             />
-            <h2>{formData.name}</h2>
-            <input 
+
+            <input
                 type="email"
                 name="email"
                 value={formData.email}
-                oneChange={handleChange} 
+                onChange={handleChange}
                 placeholder="Your email"
             />
-            <h2>{formData.email}</h2>
-        </div>
+
+            <button type="submit">Submit</button>
+        </form>
     );
 }
 
