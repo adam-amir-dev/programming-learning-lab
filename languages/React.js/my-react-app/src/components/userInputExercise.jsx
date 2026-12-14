@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 function Form () {
     const [formData, setFormData] = useState({
@@ -20,16 +20,14 @@ function Form () {
                 value={formData.name}
                 oneChange={handleChange} 
                 placeholder="Your name"
-                onChange={handleChange}
             />
             <h2>{formData.name}</h2>
             <input 
-                type="text"
+                type="email"
                 name="email"
                 value={formData.email}
                 oneChange={handleChange} 
                 placeholder="Your email"
-                onChange={handleChange}
             />
             <h2>{formData.email}</h2>
         </div>
