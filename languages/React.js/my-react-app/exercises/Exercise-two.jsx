@@ -24,19 +24,15 @@ function UserInput() {
         const newStudent = {
             ...formData,
             id: `${Date.now()}`
-        }
+        };
 
-        // Save the submitted information
-        setStudents(...students, newStudent);
+        setStudents([...students, newStudent]);
 
-        // Clear the input fields
         setFormData({
             name: "",
             email: "",
             course: ""
         });
-
-        console.log(newStudent)
     };
 
     return (
@@ -71,6 +67,13 @@ function UserInput() {
 
                 <button type="submit">Submit</button>
             </form>
+            {students.map((student) => (
+                <div key={student.id}>
+                    <h2>{student.name}</h2>
+                    <h2>{student.email}</h2>
+                    <h2>{student.course}</h2>
+                </div>
+            ))}
         </div>
     );
 }
