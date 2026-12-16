@@ -1,5 +1,4 @@
-import ProductDiscovery from "../exercises/demo";
-import UserInput from "../exercises/exercise-one";
+import UserInput from "../exercises/Exercise-two";
 
 function App() {
   return (
