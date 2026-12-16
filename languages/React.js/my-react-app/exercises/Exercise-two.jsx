@@ -9,7 +9,7 @@ function UserInput() {
         course: "",
     });
 
-    const [submittedFormData, setSubmittedFormData] = useState([]);
+    const [students, setStudents] = useState([]);
 
     function handleChange(event) {
         setFormData({
@@ -21,15 +21,13 @@ function UserInput() {
     function handleSubmit(event) {
         event.preventDefault();
 
-        // Save the submitted information
-        setSubmittedFormData(formData);
-        
-        // Adding id to submitted student
-        setSubmittedFormData({
+        const newStudent = {
             ...formData,
             id: `${Date.now()}`
-        });
+        }
 
+        // Save the submitted information
+        setStudents(...students, newStudent);
 
         // Clear the input fields
         setFormData({
@@ -37,6 +35,8 @@ function UserInput() {
             email: "",
             course: ""
         });
+
+        console.log(newStudent)
     };
 
     return (
@@ -71,7 +71,6 @@ function UserInput() {
 
                 <button type="submit">Submit</button>
             </form>
-
         </div>
     );
 }
