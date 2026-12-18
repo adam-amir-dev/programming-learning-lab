@@ -9,7 +9,7 @@ function Header() {
             repeat: -1,
             yoyo: true,
             opacity: 0,
-            duration: 1.5,
+            duration: 2,
         });
     }, []);
 
