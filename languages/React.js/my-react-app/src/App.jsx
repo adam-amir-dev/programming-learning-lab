@@ -1,13 +1,16 @@
-import ProductCard from "../exercises/example";
+import StudentCard from "../exercises/example";
 
 function App() {
   return (
     <>
     <div>
       <h3>Expense</h3>
-      <ProductCard ProductName="iPhone 13" price={450000}  category="phones" inStock={true}/>
-      <ProductCard ProductName="Dell laptop" price={350000}  category="computers" inStock={false}/>
-      <ProductCard ProductName="Samsung S24" price={700000}  category="phones" inStock={true}/>
+      <StudentCard 
+        studentName="Muhmammad"
+        age={23}
+        course="Software Engineering" 
+        grades={[20,30,40,50,100]}
+      />
     </div>
     </>
   );

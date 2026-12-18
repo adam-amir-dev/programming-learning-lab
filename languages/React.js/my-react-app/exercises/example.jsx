@@ -1,13 +1,18 @@
+function StudentCard({ studentName, age, course, grades }) {
 
-function ProductCard({ ProductName, price, category, inStock}) {
+    const average = grades.reduce(
+        (total, grade) => total + grade, 0
+    ) / grades.length;
+
     return (
         <>
-            <p>{ProductName}</p>
-            <p>{price}</p>
-            <p>{category}</p>
-            <p>{inStock? "Available":"Out of stock"}</p>
+            <p>{studentName}</p>
+            <p>{age}</p>
+            <p>{course}</p>
+            <p>{grades.join(", ")}</p>
+            <p>Average: {average}</p>
         </>
-    )
+    );
 }
 
-export default ProductCard;
+export default StudentCard;
