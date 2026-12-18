@@ -1,20 +1,13 @@
-import StudentCard from "../exercises/example";
+import StudentData from "../exercises/example-II";
 
 function App() {
   return (
     <>
-    <div>
-      <h3>Expense</h3>
-      <StudentCard 
-        studentName="Muhmammad"
-        age={23}
-        course="Software Engineering" 
-        grades={[20,30,40,50,100]}
-      />
-    </div>
+      <div>
+        <StudentData />
+      </div>
     </>
-  );
+  )
 }
 
-
-export default App
+export default App;
