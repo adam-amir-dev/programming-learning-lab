@@ -9,28 +9,35 @@ function StudentData() {
 
     const [students, setStudents] = useState(initialStudents);
 
-    function addPoint() {
+    function addPoints(id) {
         setStudents(
-            ...students,
-            
-        )
-        console.log(setStudents())
-    } 
+            students.map((student) => {
+                if(student.id === id) {
+                    return {
+                        ...student,
+                        score: student.score + 5
+                    }
+                }
 
-    addPoint();
+                return student
+            })
+        )
+    }
+
     return (
-        <>
-            {
-                students.map((student) =>(
-                    <div key={student.id}>
-                        <p>{student.name}</p>
-                        <p>{student.course}</p>
-                        <p>{student.score}</p>
-                        <button>Add point</button>
-                    </div>
-                ))
-            }
-        </>
+        <div>
+            <>
+                {
+                    students.map((student) => (
+                        <div key={student.id}>
+                            <h3>{student.name}</h3>
+                            <p>{student.course}</p>
+                            <p>{student.score}</p>
+                        </div>
+                    ))
+                }
+            </>
+        </div>
     );
 }
 
