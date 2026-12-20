@@ -33,6 +33,7 @@ function StudentData() {
                             <h3>{student.name}</h3>
                             <p>{student.course}</p>
                             <p>{student.score}</p>
+                            <button onClick={() => addPoints(student.id)}>Add 5 point</button>
                         </div>
                     ))
                 }
