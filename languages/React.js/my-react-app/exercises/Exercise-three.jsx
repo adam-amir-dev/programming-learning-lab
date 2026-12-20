@@ -1,6 +1,8 @@
 import { useState } from "react";
 
 function ExpenseTracker() {
+    const initialBalance = 300000;
+    const [balance, setBalance] = useState(initialBalance)
     const [inputExpenses, setInputExpenses] = useState({
         title: "",
         amount: "",
@@ -11,21 +13,15 @@ function ExpenseTracker() {
         setInputExpenses({
             ...inputExpenses,
             [event.target.name]: event.target.value
-        })
-        
-    }
-
-    function handleSubmit(event) {
-        event.PreventDefault();
-
-        console.log(inputExpenses)
-    }
+        });        
+    };
 
     return (
         <>
             <h2>Expense</h2>
+            <h2>Balance: {balance}</h2>
 
-            <form onSubmit={handleSubmit}>
+            <form>
                 <input
                     type="text"
                     name="title"
@@ -54,12 +50,13 @@ function ExpenseTracker() {
             </form>
 
             {
-                <>
-                    <p>{inputExpenses.title}</p>
-                    <p>{inputExpenses.price}</p>
-                    <p>{inputExpenses.category}</p>
-                </>
+                    <>
+                        <p>{inputExpenses.title}</p>
+                        <p>{inputExpenses.price}</p>
+                        <p>{inputExpenses.category}</p>
+                    </>
             }
+
         </>
     )
 
