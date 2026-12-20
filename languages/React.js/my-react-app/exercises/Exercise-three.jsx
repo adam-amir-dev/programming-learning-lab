@@ -6,8 +6,10 @@ function ExpenseTracker() {
     const [inputExpenses, setInputExpenses] = useState({
         title: "",
         amount: "",
-        category: ""
+        category: "",
+        isExpense: true
     })
+    const [show, setShow] = useState(false)
 
     function handleChange(event) {
         setInputExpenses({
@@ -16,12 +18,17 @@ function ExpenseTracker() {
         });        
     };
 
+    function handleSubmit(event) {
+        event.preventDefault()
+
+    }
+
     return (
         <>
             <h2>Expense</h2>
-            <h2>Balance: {balance}</h2>
+            <h3>Balance: {balance}</h3>
 
-            <form>
+            <form onSubmit={handleSubmit}>
                 <input
                     type="text"
                     name="title"
@@ -46,16 +53,29 @@ function ExpenseTracker() {
                     required
                 />
                 <br />
-                <button type="submit">Submit</button>
+                <label>
+                    <input type="radio"
+                        name="isExpense"
+                        value="true"
+                    />Expense
+                </label><br />
+                <label>
+                    <input type="radio"
+                        name="isExpense"
+                        value="false"
+                    />Income
+                </label>
+                <span> </span><br />
+                <button type="submit" onClick={() => setShow(!show)}>Submit</button>
             </form>
 
-            {
-                    <>
-                        <p>{inputExpenses.title}</p>
-                        <p>{inputExpenses.price}</p>
-                        <p>{inputExpenses.category}</p>
-                    </>
-            }
+            {show && (
+                <div>
+                    <p>{inputExpenses.title}</p>
+                    <p>{inputExpenses.price}</p>
+                    <p>{inputExpenses.category}</p>
+                </div>
+            )}
 
         </>
     )
