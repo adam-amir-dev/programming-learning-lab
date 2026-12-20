@@ -1,10 +1,10 @@
-import StudentData from "../exercises/example-II";
+import ExpenseTracker from "../exercises/Exercise-three";
 
 function App() {
   return (
     <>
       <div>
-        <StudentData />
+        <ExpenseTracker />
       </div>
     </>
   )
