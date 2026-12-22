@@ -1,4 +1,3 @@
-
 import { useEffect } from "react";
 import gsap from "gsap";
 
@@ -57,14 +56,6 @@ function Hero() {
             ease: "power2.out"
         });
 
-        // 7. Hero image animation
-        tl.from(".hero-image", {
-            x: 150,
-            opacity: 0,
-            duration: 1.2,
-            ease: "power3.out"
-        });
-
         return () => {
             tl.kill();
         };
@@ -74,63 +65,40 @@ function Hero() {
     return (
         <div>
 
-            <header className="flex items-center justify-between p-6">
+            <header>
 
-                <h1 className="logo text-2xl font-bold">
-                    NextByte
-                </h1>
+                <h2 className="logo">NextGeneration</h2>
 
-                <nav className="flex gap-8">
-
-                    <a className="nav-link" href="#">
-                        Home
-                    </a>
-
-                    <a className="nav-link" href="#">
-                        Services
-                    </a>
-
-                    <a className="nav-link" href="#">
-                        About
-                    </a>
-
+                <nav>
+                    <a className="nav-link" href="">Home</a>
+                    <a className="nav-link" href="">About</a>
+                    <a className="nav-link" href="">Service</a>
                 </nav>
 
-                <button className="nav-button rounded-lg bg-black px-5 py-3 text-white">
+                <button className="nav-button">
                     Get Started
                 </button>
 
             </header>
 
-            <section className="flex min-h-screen items-center justify-between gap-10 p-10">
+            <section>
 
-                <div className="max-w-xl">
-
-                    <h2 className="hero-title text-6xl font-bold">
+                <div>
+                    <h2 className="hero-title">
                         We build meaningful digital solutions.
                     </h2>
-
-                    <p className="hero-text mt-6 text-lg">
+                    <p className="hero-text">
                         We help businesses transform ideas into
                         powerful digital experiences.
                     </p>
-
-                    <div className="hero-buttons mt-8 flex gap-4">
-
-                        <button className="rounded-lg bg-black px-6 py-3 text-white">
+                    <div>
+                        <button className="hero-buttons">
                             Explore Services
                         </button>
-
-                        <button className="rounded-lg border px-6 py-3">
+                        <button className="hero-buttons">
                             Our Work
                         </button>
-
                     </div>
-
-                </div>
-
-                <div className="hero-image h-80 w-96 rounded-2xl bg-gray-300">
-                    {/* Put your image here */}
                 </div>
 
             </section>

@@ -6,13 +6,13 @@ function FromTo() {
     useEffect(() => {
         gsap.fromTo(".box", 
             {
-                y: -100,
-                opacity: 0
+                y: 0,
+                opacity: 0,
             },
             {
-                y: 0,
+                y: 100,
                 opacity: 1,
-                duration: 1.5
+                duration: 2,
             }
         )
     })
