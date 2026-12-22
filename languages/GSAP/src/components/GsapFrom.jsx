@@ -1,18 +1,17 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 
-function SectionOne() {
+export default function GsapFrom() {
 
     useEffect(() => {
         gsap.from(".section", {
-            y: -100,
-            repeat: -1,
+            x: -100,
+            rotate: 360,
             yoyo: true,
-            opacity: 0,
-            duration: 2,
-            ease: "power3.out"
-        });
-    }, []);
+            repeat: -1
+        })
+
+    })
 
     return (
         <>
@@ -23,5 +22,3 @@ function SectionOne() {
         </>
     )
 }
-
-export default SectionOne;

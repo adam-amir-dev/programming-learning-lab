@@ -1,10 +1,10 @@
-import Hero from "./components/GsapTimeline";
+import Home from "./pages/Home";
 
 function App() {
   
   return (
     <>
-      <Hero />
+      <Home />
 
     </>
   )
