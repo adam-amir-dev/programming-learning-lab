@@ -1,14 +1,10 @@
-import Footer from "../exercise/exercise-one/Footer";
-import Header from "../exercise/exercise-one/Header";
-import Hero from "../exercise/exercise-one/Hero";
+import DisplayUser from "../exercise/exercise-two/Display";
 
 function App() {
   return (
     <>
       <div>
-        <Header />
-        <Hero />
-        <Footer />
+        <DisplayUser />
       </div>
     </>
   )
