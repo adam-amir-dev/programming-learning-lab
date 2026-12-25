@@ -1,10 +1,10 @@
-import DisplayUser from "../exercise/exercise-two/Display";
+import SubmitForm from "../exercise/exercise-two/form";
 
 function App() {
   return (
     <>
       <div>
-        <DisplayUser />
+        <SubmitForm />
       </div>
     </>
   )
