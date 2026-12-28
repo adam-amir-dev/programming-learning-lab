@@ -1,10 +1,10 @@
-import SubmitForm from "../exercise/exercise-two/form";
+import Invoice from "../exercise/exercise-two/Invoice";
 
 function App() {
   return (
     <>
       <div>
-        <SubmitForm />
+        <Invoice />
       </div>
     </>
   )
