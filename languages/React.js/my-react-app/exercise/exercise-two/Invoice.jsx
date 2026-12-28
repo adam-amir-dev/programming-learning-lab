@@ -11,8 +11,9 @@ export default function Invoice() {
 
     function priceTotal() {
         products.map((product) => {
-            const [productPrice, setProductPrice] = useState([product.price])
-            console.log(productPrice) 
+            const [productPrice, setProductPrice] = useState(product.price)
+            const [savePrice, setSavePrice] = useState()
+
         })
     }
 
