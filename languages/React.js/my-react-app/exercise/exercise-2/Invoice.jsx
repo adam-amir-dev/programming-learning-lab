@@ -1,7 +1,6 @@
 import { useState } from "react"
 
 export default function Invoice() {
-    const [itemsPrice, setItemsPrice] = useState([])
     const products = [
         { item: "Laptop", quantity: 1, price: 500000 },
         { item: "Mouse", quantity: 2, price: 10000 },
@@ -9,14 +8,14 @@ export default function Invoice() {
         { item: "Speaker", quantity: 2, price: 30000 }
     ]
 
-    function priceTotal() {
-        products.map((product) => {
-            const [productPrice, setProductPrice] = useState(product.price)
-            const [savePrice, setSavePrice] = useState()
+    const prices = products.map((product) => {
+        return product.quantity * product.price
+    })
 
-        })
-    }
+    const subTotal = prices.reduce((price, total) => {
+        return price + total
+    })
 
-    priceTotal()
+    console.log(subTotal)
 
 }

@@ -17,4 +17,5 @@
 
 # EXECISE THREE : Practical Exercises:
 
-- EASY: Create a BookCart component accepting title and author props. 
+- EASY: Create a BookCart component accepting title and author props.
+- HARD:  Create a reusable Button component accepting label, variant (default = "primary"), and onClick props 
