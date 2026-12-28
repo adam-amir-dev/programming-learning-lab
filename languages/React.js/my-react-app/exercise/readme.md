@@ -14,3 +14,7 @@
 - EASY:  Write a JSX snippet displaying a user's first name, last name, and current year using curly braces.
 - HARD: Convert a raw HTML registration form snippet (with class, for, input, img, and inline style) into valid JSX.
 - HELL: Build a JSX invoice summary table that computes subtotal, 7.5% VAT, and grand total inline while keeping code readable.
+
+# EXECISE THREE : Practical Exercises:
+
+- EASY: Create a BookCart component accepting title and author props. 

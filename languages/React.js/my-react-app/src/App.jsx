@@ -1,10 +1,10 @@
-import Invoice from "../exercise/exercise-two/Invoice";
+import BookCart from "../exercise/exercise-3/BookCart";
 
 function App() {
   return (
     <>
       <div>
-        <Invoice />
+        <BookCart />
       </div>
     </>
   )
