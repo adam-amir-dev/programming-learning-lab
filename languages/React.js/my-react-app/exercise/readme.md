@@ -18,4 +18,7 @@
 # EXECISE THREE : Practical Exercises:
 
 - EASY: Create a BookCart component accepting title and author props.
-- HARD:  Create a reusable Button component accepting label, variant (default = "primary"), and onClick props 
+- HARD:  Create a reusable Button component accepting label, variant (default = "primary"), and onClick props
+
+Real-World Challenge: Create a 
+MangoProgressCard component that renders a course title, percentage bar using inline CSS style={{ width: ... }} , and status text.

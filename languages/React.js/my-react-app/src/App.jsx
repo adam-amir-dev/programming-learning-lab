@@ -1,9 +1,9 @@
-import Invoice from "../exercise/exercise-2/Invoice";
+import Progress from "../exercise/exercise-2/MangoProgressCard";
 function App() {
   return (
     <>
       <div>
-        <Invoice />
+        <Progress  course ="Java" progress={90}/>
       </div>
     </>
   )
