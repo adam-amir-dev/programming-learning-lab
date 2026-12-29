@@ -3,7 +3,9 @@ function App() {
   return (
     <>
       <div>
-        <Button label="warning"/>
+        <Button label="Login" onClick={handleLogin}/>
+        <Button label="danger" variant="danger"/>
+        <Button label="success" variant="success"/>
       </div>
     </>
   )
