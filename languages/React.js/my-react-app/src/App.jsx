@@ -1,11 +1,9 @@
-import Button from "../exercise/exercise-3/VariantButtons";
+import SchoolDashBoard from "../exercise/exercise-3/NestedDashBoard";
 function App() {
   return (
     <>
       <div>
-        <Button label="Login" onClick={handleLogin}/>
-        <Button label="danger" variant="danger"/>
-        <Button label="success" variant="success"/>
+        <SchoolDashBoard />
       </div>
     </>
   )

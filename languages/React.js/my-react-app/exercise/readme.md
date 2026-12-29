@@ -22,5 +22,6 @@ MangoProgressCard component that renders a course title, percentage bar using in
 
 - EASY: Create a BookCart component accepting title and author props.
 - HARD:  Create a reusable Button component accepting label, variant (default = "primary"), and onClick props
+- Hell: Build a 3-level nested SchoolDashboard -> ClassSection -> StudentRow  hierarchy passing both data props and a delete handler.
 
 Real-World Challenge: Design a MangoLessonCard that accepts lesson data plus a children prop so callers can inject custom badges inside the card
