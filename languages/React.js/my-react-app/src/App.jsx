@@ -1,9 +1,9 @@
-import Progress from "../exercise/exercise-2/MangoProgressCard";
+import Button from "../exercise/exercise-3/VariantButtons";
 function App() {
   return (
     <>
       <div>
-        <Progress  course ="Java" progress={90}/>
+        <Button label="warning"/>
       </div>
     </>
   )
