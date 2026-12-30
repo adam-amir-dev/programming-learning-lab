@@ -25,3 +25,12 @@ MangoProgressCard component that renders a course title, percentage bar using in
 - Hell: Build a 3-level nested SchoolDashboard -> ClassSection -> StudentRow  hierarchy passing both data props and a delete handler.
 
 Real-World Challenge: Design a MangoLessonCard that accepts lesson data plus a children prop so callers can inject custom badges inside the card
+
+# EXECISE FOUR : Practical Exercises:
+
+- EASY:  Destructure title and price from a product object and display them in JSX.
+- HARD:  Refactor a component that uses props. six times to use parameter destructuring with default values.
+- HELL: Safely destructure a nested Mango API response containing student.profile.name and student.scores[0] .
+
+Real-World Challenge: Write a function that destructures an event object's target.name and 
+target.value in a single line inside an onChange handler.
