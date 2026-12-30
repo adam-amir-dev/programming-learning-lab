@@ -1,9 +1,9 @@
-import SchoolDashBoard from "../exercise/exercise-3/NestedDashBoard";
+import Product from "../exercise/exercise-4/Product";
 function App() {
   return (
     <>
       <div>
-        <SchoolDashBoard />
+        <Product />
       </div>
     </>
   )
