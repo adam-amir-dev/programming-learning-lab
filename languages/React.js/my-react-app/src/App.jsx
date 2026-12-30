@@ -1,9 +1,9 @@
-import StudentCard from "../exercise/exercise-4/Refactor-I";
+import MangoNestedApi from "../exercise/exercise-4/NestedDestructure";
 function App() {
   return (
     <>
       <div>
-        <StudentCard name="Amir" course="software" />
+        <MangoNestedApi />
       </div>
     </>
   )
