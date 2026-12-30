@@ -1,9 +1,9 @@
-import Product from "../exercise/exercise-4/Product";
+import StudentCard from "../exercise/exercise-4/Refactor-I";
 function App() {
   return (
     <>
       <div>
-        <Product />
+        <StudentCard name="Amir" course="software" />
       </div>
     </>
   )
