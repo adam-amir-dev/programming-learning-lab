@@ -32,5 +32,4 @@ Real-World Challenge: Design a MangoLessonCard that accepts lesson data plus a c
 - HARD:  Refactor a component that uses props. six times to use parameter destructuring with default values.
 - HELL: Safely destructure a nested Mango API response containing student.profile.name and student.scores[0] .
 
-Real-World Challenge: Write a function that destructures an event object's target.name and 
-target.value in a single line inside an onChange handler.
+Real-World Challenge: Write a function that destructures an event object's target.name and target.value in a single line inside an onChange handler.

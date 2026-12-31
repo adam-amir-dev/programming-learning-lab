@@ -1,10 +1,10 @@
-import MangoNestedApi from "../exercise/exercise-4/NestedDestructionSolution";
+import StudentForm from "../exercise/DestructureObject";
 
 function App() {
   return (
     <>
       <div>
-        <MangoNestedApi />
+        <StudentForm />
       </div>
     </>
   )
