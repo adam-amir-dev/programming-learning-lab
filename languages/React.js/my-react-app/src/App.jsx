@@ -1,4 +1,4 @@
-import StudentForm from "../exercise/DestructureObject";
+import StudentForm from "../exercise/exercise-4/DestructureObject";
 
 function App() {
   return (
